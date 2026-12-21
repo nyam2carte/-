@@ -1,0 +1,1061 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>にゃーす♡くりにっく</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+:root {
+
+  --pink:#ff91bd;
+
+  --deep:#ed65a0;
+
+  --light:#fff0f7;
+
+  --white:#fff;
+
+  --text:#985675;
+
+}
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  min-height:100vh;
+
+  font-family:'Zen Maru Gothic',sans-serif;
+
+  color:var(--text);
+
+  background:linear-gradient(135deg,#fff0f7,#ffd9eb,#fff6fb);
+
+  overflow-x:hidden;
+
+}
+
+button,input,select { font:inherit; }
+
+button {
+
+  border:0;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+}
+
+button:active { transform:scale(.97); }
+
+#floaters {
+
+  position:fixed;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:0;
+
+}
+
+.floater {
+
+  position:absolute;
+
+  bottom:-50px;
+
+  animation:floatUp linear forwards;
+
+  opacity:.7;
+
+}
+
+@keyframes floatUp {
+
+  0% { transform:translateY(0) rotate(0deg); opacity:0; }
+
+  15% { opacity:.7; }
+
+  100% { transform:translateY(-115vh) rotate(35deg); opacity:0; }
+
+}
+
+header {
+
+  position:relative;
+
+  z-index:1;
+
+  text-align:center;
+
+  padding:25px 12px 15px;
+
+}
+
+.logo {
+
+  color:#ed70a8;
+
+  font-size:27px;
+
+  font-weight:900;
+
+  text-shadow:2px 2px white;
+
+}
+
+.subtitle {
+
+  font-size:11px;
+
+  letter-spacing:3px;
+
+  color:#c77b9d;
+
+}
+
+main {
+
+  position:relative;
+
+  z-index:1;
+
+  width:min(92%,480px);
+
+  margin:10px auto 45px;
+
+}
+
+.panel {
+
+  background:rgba(255,255,255,.88);
+
+  border:2px solid white;
+
+  border-radius:25px;
+
+  padding:23px 20px;
+
+  box-shadow:0 8px 25px #e78dbb35;
+
+  margin-bottom:17px;
+
+}
+
+h2 {
+
+  font-size:19px;
+
+  text-align:center;
+
+  color:#e76da5;
+
+  margin:0 0 18px;
+
+}
+
+.small {
+
+  text-align:center;
+
+  font-size:12px;
+
+  color:#bd8aa2;
+
+}
+
+.field { margin:12px 0; }
+
+label {
+
+  display:block;
+
+  font-size:12px;
+
+  margin:0 0 6px 4px;
+
+}
+
+input,select {
+
+  width:100%;
+
+  border:1.5px solid #f6c5dc;
+
+  background:#fff9fc;
+
+  padding:12px 14px;
+
+  border-radius:13px;
+
+  outline:none;
+
+  color:#985675;
+
+}
+
+input:focus,select:focus { border-color:#ed78ac; }
+
+.primary {
+
+  width:100%;
+
+  padding:13px;
+
+  border-radius:30px;
+
+  color:white;
+
+  font-weight:900;
+
+  background:linear-gradient(90deg,#ff9fc8,#ed70a8);
+
+  box-shadow:0 4px 10px #e783ae55;
+
+  margin-top:10px;
+
+}
+
+.secondary {
+
+  width:100%;
+
+  padding:11px;
+
+  border-radius:25px;
+
+  background:#fff0f7;
+
+  color:#dc6b9f;
+
+  font-weight:700;
+
+  margin-top:9px;
+
+  border:1px solid #f7c5dc;
+
+}
+
+.hidden { display:none !important; }
+
+/* 猫耳診察券 */
+
+.card-wrap { padding-top:23px; }
+
+.ticket {
+
+  position:relative;
+
+  margin:12px 4px 20px;
+
+  padding:35px 20px 20px;
+
+  border:3px solid white;
+
+  border-radius:27px;
+
+  background:linear-gradient(145deg,#fff,#ffe2f0 60%,#ffb9d7);
+
+  box-shadow:0 7px 20px #d96b9d35;
+
+}
+
+.ear {
+
+  position:absolute;
+
+  top:-18px;
+
+  width:44px;
+
+  height:44px;
+
+  background:#ffb8d6;
+
+  border:3px solid white;
+
+  transform:rotate(45deg);
+
+  border-radius:8px 12px 4px 12px;
+
+}
+
+.ear.left { left:25px; }
+
+.ear.right { right:25px; transform:rotate(45deg); }
+
+.ticket-title {
+
+  text-align:center;
+
+  font-weight:900;
+
+  color:#e66da3;
+
+  font-size:19px;
+
+}
+
+.ticket-sub {
+
+  text-align:center;
+
+  font-size:9px;
+
+  letter-spacing:2px;
+
+  margin-bottom:18px;
+
+}
+
+.ticket-info {
+
+  background:#ffffffb8;
+
+  padding:12px;
+
+  border-radius:15px;
+
+  margin:8px 0;
+
+}
+
+.ticket-info span {
+
+  display:block;
+
+  font-size:10px;
+
+  color:#c17a9c;
+
+}
+
+.ticket-info strong {
+
+  font-size:16px;
+
+  color:#9d5275;
+
+}
+
+.points {
+
+  text-align:center;
+
+  background:#fff;
+
+  padding:15px;
+
+  border-radius:18px;
+
+  margin-top:12px;
+
+}
+
+.points small { font-size:11px; }
+
+.points strong {
+
+  display:block;
+
+  color:#ed69a3;
+
+  font-size:34px;
+
+}
+
+.points em { font-size:13px; font-style:normal; }
+
+.nav {
+
+  display:flex;
+
+  gap:8px;
+
+  margin-bottom:15px;
+
+}
+
+.nav button {
+
+  flex:1;
+
+  background:#fff;
+
+  color:#dc6b9f;
+
+  padding:11px 4px;
+
+  border-radius:15px;
+
+  font-size:12px;
+
+  border:1px solid #f5c4da;
+
+}
+
+.nav button.active {
+
+  color:white;
+
+  background:#ed79aa;
+
+}
+
+.history-item {
+
+  padding:12px 4px;
+
+  border-bottom:1px dashed #f3bfd7;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  font-size:13px;
+
+}
+
+.plus { color:#55ae91; }
+
+.minus { color:#e76b9d; }
+
+.notice {
+
+  background:#fff1f7;
+
+  border-radius:13px;
+
+  padding:12px;
+
+  font-size:11px;
+
+  line-height:1.8;
+
+  margin-top:12px;
+
+}
+
+.logout {
+
+  color:#b9859f;
+
+  background:transparent;
+
+  display:block;
+
+  margin:20px auto 0;
+
+  font-size:12px;
+
+}
+
+footer {
+
+  position:relative;
+
+  z-index:1;
+
+  text-align:center;
+
+  font-size:10px;
+
+  color:#c18aa4;
+
+  padding:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="floaters"></div>
+
+<header>
+
+  <div class="logo">にゃーす♡くりにっく</div>
+
+  <div class="subtitle">NYASU♡CLINIC MEMBER PAGE</div>
+
+</header>
+
+<main>
+
+  <!-- ログイン -->
+
+  <section id="loginPage" class="panel">
+
+    <h2>♡ MEMBER LOGIN ♡</h2>
+
+    <p class="small">診察券をご利用の方はこちらから♪</p>
+
+    <div class="field">
+
+      <label>ログイン区分</label>
+
+      <select id="loginRole">
+
+        <option value="customer">お客さん</option>
+
+        <option value="cast">キャスト</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label>お名前</label>
+
+      <input id="loginName" placeholder="例：ねね">
+
+    </div>
+
+    <div class="field">
+
+      <label>ふりがな</label>
+
+      <input id="loginKana" placeholder="例：ねね">
+
+    </div>
+
+    <div class="field">
+
+      <label>パスワード</label>
+
+      <input id="loginPassword" type="password" placeholder="パスワード">
+
+    </div>
+
+    <button class="primary" onclick="login()">ログインする ♡</button>
+
+    <button class="secondary" onclick="showRegister()">新規会員登録はこちら</button>
+
+    <div class="notice">
+
+      ※これは動作確認用の試作品です。実際の会員情報を入力しないでください。
+
+    </div>
+
+  </section>
+
+  <!-- 新規登録 -->
+
+  <section id="registerPage" class="panel hidden">
+
+    <h2>♡ NEW MEMBER ♡</h2>
+
+    <div class="field">
+
+      <label>会員区分</label>
+
+      <select id="regRole">
+
+        <option value="customer">お客さん</option>
+
+        <option value="cast">キャスト（デモ用）</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label>お名前</label>
+
+      <input id="regName" placeholder="お名前">
+
+    </div>
+
+    <div class="field">
+
+      <label>ふりがな</label>
+
+      <input id="regKana" placeholder="ふりがな">
+
+    </div>
+
+    <div class="field">
+
+      <label>パスワード</label>
+
+      <input id="regPassword" type="password" placeholder="4文字以上">
+
+    </div>
+
+    <button class="primary" onclick="register()">会員登録する ♡</button>
+
+    <button class="secondary" onclick="showLogin()">ログインに戻る</button>
+
+  </section>
+
+  <!-- 会員ページ -->
+
+  <section id="memberPage" class="hidden">
+
+    <div class="nav">
+
+      <button class="active" onclick="showTab('card',this)">♡ 診察券</button>
+
+      <button onclick="showTab('history',this)">履歴</button>
+
+      <button id="adminNav" class="hidden" onclick="showTab('admin',this)">管理</button>
+
+    </div>
+
+    <div id="cardTab" class="panel card-wrap">
+
+      <div class="ticket">
+
+        <div class="ear left"></div>
+
+        <div class="ear right"></div>
+
+        <div class="ticket-title">にゃーす♡くりにっく</div>
+
+        <div class="ticket-sub">DIGITAL MEDICAL CARD</div>
+
+        <div class="ticket-info">
+
+          <span>MEMBER NUMBER</span>
+
+          <strong id="cardNumber">C-0001</strong>
+
+        </div>
+
+        <div class="ticket-info">
+
+          <span>NAME</span>
+
+          <strong id="cardName">ねね</strong>
+
+        </div>
+
+        <div class="ticket-info">
+
+          <span>FURIGANA</span>
+
+          <strong id="cardKana">ねね</strong>
+
+        </div>
+
+        <div class="ticket-info">
+
+          <span>MEMBER TYPE</span>
+
+          <strong id="cardRole">お客さん</strong>
+
+        </div>
+
+        <div class="points">
+
+          <small>♡ YOUR POINTS ♡</small>
+
+          <strong id="cardPoints">0<em> pt</em></strong>
+
+        </div>
+
+      </div>
+
+      <p class="small">いつもご来院ありがとうございます 🎀</p>
+
+    </div>
+
+    <div id="historyTab" class="panel hidden">
+
+      <h2>♡ POINT HISTORY ♡</h2>
+
+      <div id="historyList"></div>
+
+    </div>
+
+    <div id="adminTab" class="panel hidden">
+
+      <h2>♡ ADMIN MENU ♡</h2>
+
+      <div class="field">
+
+        <label>対象会員</label>
+
+        <select id="targetMember"></select>
+
+      </div>
+
+      <div class="field">
+
+        <label>ポイント数</label>
+
+        <input id="pointAmount" type="number" min="1" placeholder="例：100">
+
+      </div>
+
+      <div class="field">
+
+        <label>操作内容</label>
+
+        <select id="pointType">
+
+          <option value="plus">ポイント付与</option>
+
+          <option value="minus">ポイント利用</option>
+
+        </select>
+
+      </div>
+
+      <div class="field">
+
+        <label>メモ</label>
+
+        <input id="pointMemo" placeholder="例：来店特典">
+
+      </div>
+
+      <button class="primary" onclick="changePoints()">ポイントを更新する ♡</button>
+
+      <div class="notice">
+
+      </div>
+
+    </div>
+
+    <button class="logout" onclick="logout()">ログアウトする</button>
+
+  </section>
+
+</main>
+
+<footer>© NYASU♡CLINIC MEMBER SYSTEM</footer>
+
+<script>
+
+const KEY = "nyasu_clinic_demo";
+
+let members = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+let current = null;
+
+function save() {
+
+  localStorage.setItem(KEY, JSON.stringify(members));
+
+}
+
+function showLogin() {
+
+  loginPage.classList.remove("hidden");
+
+  registerPage.classList.add("hidden");
+
+  memberPage.classList.add("hidden");
+
+}
+
+function showRegister() {
+
+  loginPage.classList.add("hidden");
+
+  registerPage.classList.remove("hidden");
+
+}
+
+function register() {
+
+  const role = regRole.value;
+
+  const name = regName.value.trim();
+
+  const kana = regKana.value.trim();
+
+  const password = regPassword.value;
+
+  if (!name || !kana || password.length < 4) {
+
+    alert("すべて入力してね！パスワードは4文字以上だよ♡");
+
+    return;
+
+  }
+
+  if (members.some(m => m.role === role && m.name === name && m.kana === kana)) {
+
+    alert("同じ会員情報が登録されているよ！");
+
+    return;
+
+  }
+
+  const prefix = role === "cast" ? "N-" : "C-";
+
+  const count = members.filter(m => m.role === role).length + 1;
+
+  const number = prefix + String(count).padStart(4,"0");
+
+  const member = {
+
+    role, name, kana, password, number,
+
+    points: 0, history: []
+
+  };
+
+  members.push(member);
+
+  save();
+
+  alert("登録できたよ！会員番号：" + number);
+
+  loginName.value = name;
+
+  loginKana.value = kana;
+
+  loginRole.value = role;
+
+  loginPassword.value = "";
+
+  showLogin();
+
+}
+
+function login() {
+
+  const member = members.find(m =>
+
+    m.role === loginRole.value &&
+
+    m.name === loginName.value.trim() &&
+
+    m.kana === loginKana.value.trim() &&
+
+    m.password === loginPassword.value
+
+  );
+
+  if (!member) {
+
+    alert("会員情報が見つからないよ。入力を確認してね！");
+
+    return;
+
+  }
+
+  current = member;
+
+  openMember();
+
+}
+
+function openMember() {
+
+  loginPage.classList.add("hidden");
+
+  registerPage.classList.add("hidden");
+
+  memberPage.classList.remove("hidden");
+
+  updateCard();
+
+  renderHistory();
+
+  adminNav.classList.toggle("hidden", current.role !== "cast");
+
+  showTab("card", document.querySelector(".nav button"));
+
+}
+
+function updateCard() {
+
+  cardNumber.textContent = current.number;
+
+  cardName.textContent = current.name;
+
+  cardKana.textContent = current.kana;
+
+  cardRole.textContent = current.role === "cast" ? "キャスト" : "お客さん";
+
+  cardPoints.innerHTML = current.points + "<em> pt</em>";
+
+}
+
+function showTab(tab, btn) {
+
+  ["card","history","admin"].forEach(t =>
+
+    document.getElementById(t+"Tab").classList.add("hidden")
+
+  );
+
+  document.getElementById(tab+"Tab").classList.remove("hidden");
+
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+
+  if (btn) btn.classList.add("active");
+
+  if (tab === "admin") renderTargets();
+
+}
+
+function renderHistory() {
+
+  historyList.innerHTML = "";
+
+  if (!current.history.length) {
+
+    historyList.innerHTML = '<p class="small">まだ履歴はないよ ♡</p>';
+
+    return;
+
+  }
+
+  [...current.history].reverse().forEach(item => {
+
+    const row = document.createElement("div");
+
+    row.className = "history-item";
+
+    const label = document.createElement("span");
+
+    label.textContent = item.memo + " ・ " + item.date;
+
+    const amount = document.createElement("strong");
+
+    amount.className = item.type === "plus" ? "plus" : "minus";
+
+    amount.textContent = (item.type === "plus" ? "+" : "-") + item.amount + "pt";
+
+    row.append(label, amount);
+
+    historyList.appendChild(row);
+
+  });
+
+}
+
+function renderTargets() {
+
+  targetMember.innerHTML = "";
+
+  members.forEach((m,i) => {
+
+    const option = document.createElement("option");
+
+    option.value = i;
+
+    option.textContent = m.name + "（" + m.number + "）";
+
+    targetMember.appendChild(option);
+
+  });
+
+}
+
+function changePoints() {
+
+  const index = Number(targetMember.value);
+
+  const amount = Number(pointAmount.value);
+
+  const type = pointType.value;
+
+  const memo = pointMemo.value.trim() || (type === "plus" ? "ポイント付与" : "ポイント利用");
+
+  const target = members[index];
+
+  if (!target || !Number.isInteger(amount) || amount <= 0) {
+
+    alert("正しいポイント数を入力してね！");
+
+    return;
+
+  }
+
+  if (type === "minus" && target.points < amount) {
+
+    alert("ポイントが足りないよ！");
+
+    return;
+
+  }
+
+  target.points += type === "plus" ? amount : -amount;
+
+  target.history.push({
+
+    type, amount, memo,
+
+    date: new Date().toLocaleDateString("ja-JP")
+
+  });
+
+  save();
+
+  if (target === current) updateCard();
+
+  renderHistory();
+
+  pointAmount.value = "";
+
+  pointMemo.value = "";
+
+  alert("ポイントを更新したよ！");
+
+}
+
+function logout() {
+
+  current = null;
+
+  showLogin();
+
+}
+
+function createFloater() {
+
+  const el = document.createElement("span");
+
+  el.className = "floater";
+
+  el.textContent = Math.random() > .5 ? "💗" : "🎀";
+
+  el.style.left = Math.random() * 100 + "%";
+
+  el.style.fontSize = (15 + Math.random() * 19) + "px";
+
+  const duration = 7 + Math.random() * 7;
+
+  el.style.animationDuration = duration + "s";
+
+  floaters.appendChild(el);
+
+  setTimeout(() => el.remove(), duration * 1000);
+
+}
+
+setInterval(createFloater, 650);
+
+</script>
+
+</body>
+
+</html>
